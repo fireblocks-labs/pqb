@@ -47,6 +47,11 @@ jobs:
         env:
           PYTHONPATH: src
         run: python tools/js_vectors.py | diff -q - ../js/test/vectors.json
+      - name: Key multiplicity on the shipped lock (formal/; the Lean proof skips without lean)
+        working-directory: formal
+        env:
+          PYTHONPATH: ../pqb/src
+        run: python -m unittest test_multiplicity
 
   js:
     name: js, relay
