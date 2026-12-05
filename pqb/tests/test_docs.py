@@ -42,5 +42,18 @@ class TestDocumentedCommands(unittest.TestCase):
         self.assertGreater(seen, 30)
 
 
+    def test_chain_backend_does_not_select_submission_route(self):
+        from pqb.broadcast import default_method
+
+        for option, value in (('--node', 'http://127.0.0.1:8332'), ('--esplora', 'default')):
+            for network in ('main', 'testnet4'):
+                for command in ('fund', 'broadcast'):
+                    with self.subTest(backend=option, network=network, command=command):
+                        args = build_parser().parse_args([option, value, '--network',
+                                                          network, command])
+                        self.assertIsNone(args.via)
+                        self.assertEqual(default_method(args.network), 'slipstream')
+
+
 if __name__ == '__main__':
     unittest.main()

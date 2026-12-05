@@ -20,6 +20,9 @@ The quickstart has been run start to finish on testnet4: locking transaction [`e
 - **A chain backend.** By default pqb reads testnet4 and mainnet from mempool.space, which sees
   your IP address and your scripts. `--node URL` (or `--esplora URL`) on any command uses your own
   node or server instead.
+  This selects the chain backend, not the default submission route. On testnet4 and mainnet,
+  vault transactions still go to MARA Slipstream unless a different submission route is selected.
+  See [Broadcasting: `--via`](INTEGRATIONS.md#broadcasting---via).
 - **Bitcoin Core's script checker, included** for macOS (Apple silicon and Intel) and Linux
   (x86_64 and ARM). `pqb doctor` says `core-linked` and prints the file it is using. `sign`,
   `verify` and `broadcast` run Core's VerifyScript before anything is published. A mainnet spending transaction

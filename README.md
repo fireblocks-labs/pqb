@@ -31,6 +31,12 @@ $ pqb spend --to ADDRESS        # rents GPUs, signs, broadcasts
 
 For mainnet, drop `--testnet`.
 
+**Where transactions go.** The vault funding and spending transactions are valid under current
+Bitcoin consensus rules, but standard Bitcoin Core nodes do not relay them. On mainnet and
+testnet4, the CLI submits them directly to a miner through MARA Slipstream by default.
+A successful local script check does not mean the transaction has been relayed or mined.
+See [Broadcasting: `--via`](pqb/docs/INTEGRATIONS.md#broadcasting---via) for the available routes.
+
 **Back up `~/.pqb/seed`.** It is one line of hex and it recovers every vault (`pqb restore`).
 
 `deposit` shows an address and a QR code. Send it **one** payment of at least 40,000 sats.
