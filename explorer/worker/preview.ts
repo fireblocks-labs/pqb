@@ -25,7 +25,7 @@ const NETS: Record<string, string> = { testnet4: 'Testnet4', regtest: 'Regtest' 
 
 /** page -> the card drawn for it. Pages not named here fall back to the home card. */
 const ART: Record<string, string> = {
-  '': 'home', learn: 'learn', configs: 'compare', decode: 'decode', tx: 'tx', block: 'block', address: 'lock',
+  '': 'home', learn: 'learn', playground: 'learn', configs: 'compare', decode: 'decode', tx: 'tx', block: 'block', address: 'lock',
 };
 
 const titled = (s: string, net: string): string => (NETS[net] ? `${NETS[net]} · ${s}` : s);
@@ -44,6 +44,12 @@ export function card(path: string, entry?: Found | null): Card {
       return {
         title: titled(`How it works · ${SITE}`, net),
         description: 'A Bitcoin locking script a quantum computer can’t break: the threat, the locking script, the grind that ties the secrets to one spending transaction, and the hybrid signature.',
+        image: art,
+      };
+    case 'playground':
+      return {
+        title: titled(`PQB Toy Playground · ${SITE}`, net),
+        description: 'A PQB spend in five steps: the owner solves three hash puzzles one after another, and an attacker has to solve them all at once. See why the owner’s work adds and an attacker’s multiplies.',
         image: art,
       };
     case 'configs':

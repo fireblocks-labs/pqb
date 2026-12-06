@@ -20,6 +20,7 @@ import { addressPage } from './pages/address.ts';
 import { decodePage } from './pages/decode.ts';
 import { configsPage } from './pages/configs.ts';
 import { learnPage } from './pages/learn.ts';
+import { playgroundPage } from './pages/playground.ts';
 import { decodeLockAddress, isLockAddress } from '../pq/lockaddr.ts';
 import { card, entryFor } from '../../worker/preview.ts';
 
@@ -72,6 +73,7 @@ function layout(net: string): Html {
     <a class="brand" href="${route(net)}">${icon.logo()}<span class="brand-name">PQB<span class="dim"> Explorer</span></span></a>
     <nav class="nav">
       <a data-nav="learn" href="${route(net, 'learn')}">How it works</a>
+      <a data-nav="playground" href="${route(net, 'playground')}">Toy Playground</a>
       <a href="${WHITEPAPER_URL}" target="_blank" rel="noopener">Whitepaper</a>
     </nav>
     <form class="search" id="search" autocomplete="off">
@@ -183,7 +185,7 @@ async function start(): Promise<void> {
   const pages: Record<string, (c: PageCtx) => Promise<void>> = {
     // /address/<64 hex> is a post-quantum lock (its id is the sha256 of the script); anything else is an address
     '': homePage, tx: txPage, block: blockPage, address: c => (/^[0-9a-f]{64}$/i.test(c.arg) || isLockAddress(c.arg) ? lockPage(c) : addressPage(c)),
-    decode: decodePage, configs: configsPage, learn: learnPage,
+    decode: decodePage, configs: configsPage, learn: learnPage, playground: playgroundPage,
   };
   // Start the price and (for the pages that use it) the index without waiting: USD amounts fill
   // in later so a third-party API doesn't gate the first paint.
@@ -194,7 +196,7 @@ async function start(): Promise<void> {
   document.documentElement.dataset.page = page || 'home';
   if (firstTitle) firstTitle = false; else retitle(net, page, arg, seq);
   document.querySelectorAll('.nav [data-nav]').forEach(a => a.classList.toggle('active', (a as HTMLElement).dataset.nav === (page || 'home')));
-  setBackdropIntensity(page === '' ? 0.72 : page === 'learn' || page === 'configs' ? 0.6 : 0.42);
+  setBackdropIntensity(page === '' ? 0.72 : page === 'learn' || page === 'playground' || page === 'configs' ? 0.6 : 0.42);
   try {
     if (!fn) ctx.render(html`<h1>Not found</h1><p>No page called “${page}”. <a href="${route(net)}">Back to the explorer</a></p>`);
     else await fn(ctx);
