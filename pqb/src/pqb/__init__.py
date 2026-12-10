@@ -17,6 +17,11 @@ from .node import Node
 from .oracle import Oracle
 from .spend import Spend
 from .vault import Vault
+from .wasm import _ripemd160
+
+# Some OpenSSL builds do not expose RIPEMD-160. Reuse the browser build's fallback;
+# it leaves hashlib unchanged when the native implementation is available.
+_ripemd160()
 
 __all__ = [
     '__version__',
